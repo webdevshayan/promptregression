@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: file:/tmp/promptregression-test.db
+      LLM_PROVIDER: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run type:check
+      - run: npm test
+      - run: npm run build
+
+  action:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: mock
+    defaults:
+      run:
+        working-directory: action
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: action/package-lock.json
+      - run: npm ci
+      - run: npm run type:check
+      - run: npm test
+      - run: npm run build
+      - name: Bundle committed and current
+        run: |
+          git diff --exit-code -- dist || (echo "::error::action/dist is stale — rebuild and commit it"; exit 1)

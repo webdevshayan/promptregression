@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --porcelain: #faf7f2;
+  --ink: #1c1917;
+  --amber: #f59e0b;
+  --rose: #9f4a5e;
+}
+
+html.dark {
+  --porcelain: #171310;
+  --ink: #efe9e1;
+}
+
+body {
+  background: var(--porcelain);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tile-bg {
+  background-image:
+    linear-gradient(var(--ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.03;
+}

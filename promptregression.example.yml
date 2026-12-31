@@ -1,0 +1,36 @@
+version: 1
+
+models:
+  - id: gpt4o
+    provider: openai-compatible
+    model: gpt-4o
+    temperature: 0
+  - id: mini
+    provider: openai-compatible
+    model: gpt-4o-mini
+    temperature: 0
+  - id: mock
+    provider: mock
+    model: mock-1 # deterministic — useful for CI runs without keys
+
+prompts:
+  - id: summarize-refund-policy
+    text: >-
+      Summarize our refund policy in one sentence:
+      30 days, unused items, receipt required.
+    assertions:
+      - type: contains
+        value: "30 days"
+      - type: length_max
+        value: "220"
+
+  - id: support-tone
+    file: prompts/support.txt
+    models: [gpt4o, mini]
+    threshold: 0.85
+    assertions:
+      - type: not_contains
+        value: "I cannot"
+        severity: warn
+      - type: contains
+        value: "happy to help"

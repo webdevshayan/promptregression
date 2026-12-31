@@ -1,0 +1,46 @@
+name: "PromptRegression"
+description: "Snapshot tests for prompts — runs your prompts against a model pool and diffs outputs against a baseline."
+author: "webdevshayan"
+branding:
+  icon: "git-compare"
+  color: "orange"
+
+inputs:
+  config_path:
+    description: "Path to promptregression.yml"
+    required: false
+    default: "promptregression.yml"
+  github_token:
+    description: "GitHub token for PR comments and baseline access"
+    required: false
+    default: ${{ github.token }}
+  baseline_mode:
+    description: "compare (default) or update (record new baselines)"
+    required: false
+    default: "compare"
+  include_outputs:
+    description: "Post prompt outputs in the PR comment (default false — content stays out of PRs)"
+    required: false
+    default: "false"
+  fail_on_regression:
+    description: "Fail the check when a regression is found"
+    required: false
+    default: "true"
+  api_base_url:
+    description: "Dashboard base URL for remote baselines and run reports"
+    required: false
+  api_key:
+    description: "Dashboard API key (x-api-key)"
+    required: false
+
+outputs:
+  passed:
+    description: "true when no regressions were found"
+  regressions:
+    description: "Number of regressions"
+  report_url:
+    description: "Dashboard URL for this run, when api_base_url + api_key are set"
+
+runs:
+  using: "node20"
+  main: "action/dist/index.js"
