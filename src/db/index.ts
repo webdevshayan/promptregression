@@ -8,7 +8,8 @@ export function createDb(url: string = process.env.DATABASE_URL ?? "file:local.d
   client: Client;
   db: AppDb;
 } {
-  const client = createClient({ url });
+  const authToken = process.env.DATABASE_AUTH_TOKEN?.trim() || undefined;
+  const client = createClient({ url, authToken });
   const db = drizzle(client, { schema });
   return { client, db };
 }
