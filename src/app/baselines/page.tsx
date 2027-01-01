@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { desc } from "drizzle-orm";
 import { db, schema } from "@/db";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/baselines" },
+};
 
 export default async function BaselinesPage() {
   const rows = await db.select().from(schema.baselines).orderBy(desc(schema.baselines.id)).limit(200);

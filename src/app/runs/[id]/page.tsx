@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { db, schema } from "@/db";
 
 export const dynamic = "force-dynamic";
+
+// Run pages are shared per-link; they are not landing content and should
+// never be indexed (nor inherit the layout's homepage canonical).
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 const verdictStyles: Record<string, string> = {
   pass: "bg-emerald-100 text-emerald-800",
